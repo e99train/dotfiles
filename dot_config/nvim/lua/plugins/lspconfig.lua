@@ -2,23 +2,14 @@ return {
   {
     "neovim/nvim-lspconfig",
     init = function()
-      -- sqls is not reliably auto-enabled by mason-lspconfig (registry timing),
-      -- so start it explicitly on SQL buffers.
+      -- sqls isn't auto-enabled by mason-lspconfig (not in its registry map),
+      -- so enable it on SQL buffers. vim.lsp.enable also attaches to the
+      -- current buffer, resolving root_dir via the on_dir callback.
       vim.api.nvim_create_autocmd("FileType", {
         pattern = { "sql", "mysql" },
-        callback = function(args)
-          if vim.lsp.is_enabled("sqls") == false then
+        callback = function()
+          if not vim.lsp.is_enabled("sqls") then
             vim.lsp.enable("sqls")
-          end
-          local attached = false
-          for _, c in ipairs(vim.lsp.get_clients({ bufnr = args.buf })) do
-            if c.name == "sqls" then
-              attached = true
-              break
-            end
-          end
-          if not attached then
-            vim.lsp.start(vim.lsp.config.sqls, { bufnr = args.buf })
           end
         end,
       })
@@ -28,8 +19,9 @@ return {
         sqls = {
           mason = false,
           cmd = { vim.fn.stdpath("data") .. "/mason/bin/sqls" },
-          root_dir = function(bufnr)
-            return vim.fs.root(bufnr, { ".git", "config.yml" }) or vim.fn.getcwd()
+          -- Neovim 0.11+ signature: must call on_dir(), not return a value.
+          root_dir = function(bufnr, on_dir)
+            on_dir(vim.fs.root(bufnr, { ".git", "config.yml" }) or vim.fn.getcwd())
           end,
         },
       },
