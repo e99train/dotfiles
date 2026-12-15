@@ -83,12 +83,27 @@ if [[ -z "$sid" ]]; then
   sid="$("$REX" new "$label" --cwd "$selection" --json 2>/dev/null | "$JQ" -r '.session_id')"
 fi
 
-# Switch the app to the session (requires Remote Control)
-if [[ -n "$sid" ]]; then
-  client="$("$REX" client ls --json 2>/dev/null | "$JQ" -r '.clients[] | select(.info.kind == "app") | .info.label' | head -n1)"
-  if [[ -n "$client" ]]; then
-    "$REX" -C "$client" do session.select session_id="$sid" >/dev/null 2>&1
-  fi
+# Switch the app to the session (requires Remote Control). Target the most
+# recently connected app by ID, since labels can be missing or duplicated, and
+# log failures because this popup closes before an error could be read.
+LOG="$HOME/.local/state/rex/sessionizer.log"
+mkdir -p "${LOG:h}"
+log() { printf '%s %s\n' "$(date '+%F %T')" "$*" >> "$LOG" }
+
+if [[ -z "$sid" || "$sid" == "null" ]]; then
+  log "no session ID for $label"
+  exit 1
+fi
+
+client="$("$REX" client ls --json 2>>"$LOG" | "$JQ" -r '[.clients[] | select(.info.kind == "app" and .connection_state == "connected")] | sort_by(.connected_at) | last | .client_id // empty')"
+if [[ -z "$client" ]]; then
+  log "no connected Rex app; could not switch to $label ($sid)"
+  exit 1
+fi
+
+if ! err="$("$REX" -C "$client" do session.select session_id="$sid" 2>&1)"; then
+  log "switch to $label ($sid) on $client failed: $err"
+  exit 1
 fi
 
 exit 0
