@@ -23,6 +23,12 @@ return {
           root_dir = function(bufnr, on_dir)
             on_dir(vim.fs.root(bufnr, { ".git", "config.yml" }) or vim.fn.getcwd())
           end,
+          -- sqls' formatter panics on many T-SQL files and corrupts others
+          -- (joins GO onto the previous line, [dbo] -> [dbo ], drops N'' prefix).
+          on_init = function(client)
+            client.server_capabilities.documentFormattingProvider = false
+            client.server_capabilities.documentRangeFormattingProvider = false
+          end,
         },
       },
     },
