@@ -12,9 +12,6 @@ return {
       },
     },
     opts = {
-      treesitter = {
-        enable = false,
-      },
       lsp = {
         formatter = false,
         keymaps = {
