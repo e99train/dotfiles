@@ -1,0 +1,87 @@
+# Spaceman configuration.
+version = 1
+
+[settings]
+pause_on_builtin_display = true
+mouse_follows_focus = "window"
+
+[[workspaces]]
+workspace = 10
+monitor = "4093D434-789C-4526-8E8F-1CE648D61A63"
+
+# --- Three-monitor layout ---
+# Built-in display: U I O P | Dell (1): 1-5 | Dell (2): A-E
+# Each gets alt+<key> to switch and alt+shift+<key> to move the focused window.
+# UUIDs come from `spaceman displays`.
+
+# Built-in Retina Display
+[[workspaces]]
+workspace = "U"
+monitor = "0008291A-3CC3-C01C-0000-0000C33C3FE3"
+
+[[workspaces]]
+workspace = "I"
+monitor = "0008291A-3CC3-C01C-0000-0000C33C3FE3"
+
+[[workspaces]]
+workspace = "O"
+monitor = "0008291A-3CC3-C01C-0000-0000C33C3FE3"
+
+[[workspaces]]
+workspace = "P"
+monitor = "0008291A-3CC3-C01C-0000-0000C33C3FE3"
+
+# DELL S2722DC (1)
+[[workspaces]]
+workspace = 1
+monitor = "1E7F82DC-496A-4763-A983-3A7AB6F9C688"
+
+[[workspaces]]
+workspace = 2
+monitor = "1E7F82DC-496A-4763-A983-3A7AB6F9C688"
+
+[[workspaces]]
+workspace = 3
+monitor = "1E7F82DC-496A-4763-A983-3A7AB6F9C688"
+
+[[workspaces]]
+workspace = 4
+monitor = "1E7F82DC-496A-4763-A983-3A7AB6F9C688"
+
+[[workspaces]]
+workspace = 5
+monitor = "1E7F82DC-496A-4763-A983-3A7AB6F9C688"
+
+# DELL S2722DC (2)
+[[workspaces]]
+workspace = "A"
+monitor = "4093D434-789C-4526-8E8F-1CE648D61A63"
+
+[[workspaces]]
+workspace = "B"
+monitor = "4093D434-789C-4526-8E8F-1CE648D61A63"
+
+[[workspaces]]
+workspace = "C"
+monitor = "4093D434-789C-4526-8E8F-1CE648D61A63"
+
+[[workspaces]]
+workspace = "D"
+monitor = "4093D434-789C-4526-8E8F-1CE648D61A63"
+
+[[workspaces]]
+workspace = "E"
+monitor = "4093D434-789C-4526-8E8F-1CE648D61A63"
+
+[[rules]]
+bundle_id = "com.apple.iphonesimulator"
+action = "float"
+
+[shortcuts.bindings]
+# Closest thing to AeroSpace's accordion layout
+"alt+," = "fullscreen"
+# Closest thing to AeroSpace service mode's "r" (evens out the focused split only)
+"alt+shift+r" = "balance"
+# Pinned so a leftover workspace "H" in Spaceman's saved state can't take these keys
+"alt+h" = "focus left"
+"alt+shift+h" = "move-direction left"
