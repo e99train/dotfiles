@@ -32,7 +32,8 @@ palette = 13=#ff55ff
 palette = 14=#55ffff
 palette = 15=#ffffff
 font-size = 15
-font-family = "MesloLGS NF"
+font-family = "OpenMono Nerd"
+font-style = Medium
 font-thicken = true
 bold-is-bright = true
 mouse-hide-while-typing = true
