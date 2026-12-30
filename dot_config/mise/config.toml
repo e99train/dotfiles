@@ -1,0 +1,6 @@
+[tools]
+dotnet = "latest"
+node = "latest"
+ruby = "4.0.10"
+rust = "latest"
+terraform = "latest"

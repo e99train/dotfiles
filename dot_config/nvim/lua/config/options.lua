@@ -51,7 +51,7 @@ vim.lsp.config("gh_actions_ls", {
 vim.lsp.config("roslyn", {
   cmd = {
     "dotnet",
-    "/Users/ethanborsky/.local/share/nvim/roslyn/Microsoft.CodeAnalysis.LanguageServer.dll",
+    vim.fn.stdpath("data") .. "/roslyn/Microsoft.CodeAnalysis.LanguageServer.dll",
     "--logLevel=Information",
     "--extensionLogDirectory=" .. vim.fs.dirname(vim.lsp.log.get_filename()),
     "--stdio",
@@ -104,6 +104,9 @@ vim.lsp.config("roslyn", {
 })
 
 vim.env.KULALA_CORE_LICENSE_TOKEN = os.getenv("KULALA_CORE_LICENSE_TOKEN")
+
+-- kulala-core reads /etc/ssl/cert.pem by default, which lacks newer roots (e.g. DigiCert G5)
+vim.env.SSL_CERT_FILE = "/opt/homebrew/etc/ca-certificates/cert.pem"
 
 vim.treesitter.language.register("kulala_http", { "http", "rest" })
 vim.treesitter.language.register("markdown", { "kulala_ui" })

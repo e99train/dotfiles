@@ -1,0 +1,159 @@
+tap "anomalyco/tap"
+tap "hashicorp/tap", trusted: true
+tap "jesseduffield/lazydocker"
+tap "jorgerojas26/lazysql", trusted: true
+tap "localstack/tap"
+tap "meta/fb", trusted: true
+tap "mobile-dev-inc/tap"
+tap "ngrok/ngrok", trusted: true
+tap "nikitabobko/tap", trusted: true
+tap "oven-sh/bun"
+# Run your GitHub Actions locally
+brew "act"
+# Download with resuming and segmented downloading
+brew "aria2"
+# Clone of cat(1) with syntax highlighting and Git integration
+brew "bat"
+# Resource monitor. C++ version and continuation of bashtop and bpytop
+brew "btop"
+# Manage your dotfiles across multiple diverse machines, securely
+brew "chezmoi"
+# YAML Parser
+brew "libyaml"
+# Dependency manager for Cocoa projects
+brew "cocoapods"
+# GNU File, Shell, and Text utilities
+brew "coreutils"
+# Modern, maintained replacement for ls
+brew "eza"
+# Simple, fast and user-friendly alternative to find
+brew "fd"
+# Play, record, convert, and stream select audio and video codecs
+brew "ffmpeg"
+# User-friendly command-line shell for UNIX-like operating systems
+brew "fish"
+# Command-line fuzzy finder written in Go
+brew "fzf"
+# GNU compiler collection
+brew "gcc"
+# GitHub command-line tool
+brew "gh"
+# Syntax-highlighting pager for git and diff output
+brew "git-delta"
+# Like cURL, but for gRPC
+brew "grpcurl"
+# Agent multiplexer that lives in your terminal
+brew "herdr"
+# User-friendly cURL replacement (command-line HTTP client)
+brew "httpie"
+# Tools and libraries to manipulate images in select formats
+brew "imagemagick"
+# Lightweight and flexible command-line JSON processor
+brew "jq"
+# Simple terminal UI for git commands
+brew "lazygit"
+# Cross-platform TUI database management tool
+brew "lazysql"
+# Powerful, lightweight programming language
+brew "lua"
+# Package manager for the Lua programming language
+brew "luarocks"
+# Polyglot runtime manager (asdf rust clone)
+brew "mise"
+# Simple tool to make locally trusted development certificates
+brew "mkcert"
+# Ambitious Vim-fork focused on extensibility and agility
+brew "neovim"
+# Utility for managing network connections
+brew "netcat"
+# Development kit for the Java programming language
+brew "openjdk@21"
+# Swiss-army knife of markup format conversion
+brew "pandoc"
+# Execute binaries from Python packages in isolated environments
+brew "pipx"
+# PDF rendering library (based on the xpdf-3.0 code base)
+brew "poppler"
+# Command-line shell and scripting language
+brew "powershell"
+# Terminal client for .http/.rest files with HTTP, GraphQL, and gRPC support
+brew "resterm"
+# SVG rendering tool and library
+brew "resvg"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
+# 7-Zip is a file archiver with a high compression ratio
+brew "sevenzip"
+# Microsoft SQL Server command-line interface
+brew "sqlcmd"
+# TUI to view and query tabular files (CSV,TSV, Parquet, etc.)
+brew "tabiew"
+# Very fast implementation of tldr in Rust
+brew "tealdeer"
+# Terminal multiplexer
+brew "tmux"
+# Parser generator tool
+brew "tree-sitter-cli"
+# Extremely fast Python package installer and resolver, written in Rust
+brew "uv"
+# Watch files and take action when they change
+brew "watchman"
+# Command-line client for WebSockets
+brew "websocat"
+# Internet file retriever
+brew "wget"
+# Little beautifier tool for xcodebuild
+brew "xcbeautify"
+# Build server protocol implementation for integrating Xcode with sourcekit-lsp
+brew "xcode-build-server"
+# Command-line tool to install and switch between multiple versions of Xcode
+brew "xcodes"
+# Fast & lightweight command-line tool for managing Xcode projects, built in Swift
+brew "xcp"
+# Blazing fast terminal file manager written in Rust, based on async I/O
+brew "yazi"
+# Programming language designed for robustness, optimality, and clarity
+brew "zig"
+# Shell extension to navigate your filesystem faster
+brew "zoxide"
+# OpenCode V2 - the AI coding agent for the terminal
+brew "anomalyco/tap/opencode-v2", trusted: true
+# A simple terminal UI for docker, written in Go
+brew "jesseduffield/lazydocker/lazydocker", trusted: true
+# Deprecated localstack cli packaged with pyinstaller, superseded by lstk
+brew "localstack/tap/localstack-cli", trusted: true
+# iOS Development Bridge: command-line client and simulator companion
+brew "meta/fb/idb", trusted: true
+# The easiest way to automate UI testing for your mobile app
+brew "mobile-dev-inc/tap/maestro", trusted: true
+# Incredibly fast JavaScript runtime, bundler, transpiler and package manager - all in one.
+brew "oven-sh/bun/bun", trusted: true
+# Command-line interface for 1Password
+cask "1password-cli"
+# AeroSpace is an i3-like tiling window manager for macOS
+cask "nikitabobko/tap/aerospace"
+# Terminal interface for Antigravity agents
+cask "antigravity-cli"
+# Terminal-based AI coding assistant
+cask "claude-code@latest"
+# OpenAI's coding agent that runs in your terminal
+cask "codex"
+# Brings the power of Copilot coding agent directly to your terminal
+cask "copilot-cli"
+# Desktop client for GitHub repositories
+cask "github"
+# Utility to hide menu bar items
+cask "hiddenbar"
+# Reverse proxy, secure introspectable tunnels to localhost
+cask "ngrok"
+# Local-first alternative to Logitech Options+ for HID++ devices
+cask "openlogi"
+# Control your tools with a few keystrokes
+cask "raycast"
+# CLI for interacting with the Wiz platform
+cask "wizcli"
+# Terminal emulator
+cask "ghostty"
+# Fonts used by the terminal and prompt
+cask "font-hack-nerd-font"
+cask "font-meslo-for-powerlevel10k"

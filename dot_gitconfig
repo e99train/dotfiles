@@ -1,0 +1,15 @@
+[user]
+	name = e99train
+	email = e99train@gmail.com
+[core]
+	autocrlf = input
+  pager = delta
+[interactive]
+  diffFilter = delta --color-only
+[delta]
+  navigate = true
+  features = side-by-side line-numbers decorations
+[merge]
+	tool = nvimdiff2
+[pull]
+	ff = only

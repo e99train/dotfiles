@@ -13,7 +13,7 @@ fi
 
 # Variable defaults
 #
-EZA_CONFIG_DIR=/Users/ethanborsky/.config/eza
+EZA_CONFIG_DIR=$HOME/.config/eza
 EDITOR=/opt/homebrew/bin/nvim
 export MANPAGER='nvim +Man\!'
 export MISE_ENV_FILE=.env
@@ -48,6 +48,8 @@ KEYTIMEOUT=1
 export GITHUB_LS_TOKEN="$(chezmoi secret keyring get --service=githubUIG --user=e99train)"
 
 export KULALA_CORE_LICENSE_TOKEN="$(chezmoi secret keyring get --service=kulala-nvim --user=e99train)"
+
+export CONTEXT7_API_KEY="$(chezmoi secret keyring get --service=context7 --user=e99train)"
 
 # Main plugins
 #

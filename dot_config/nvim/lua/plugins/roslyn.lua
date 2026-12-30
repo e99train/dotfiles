@@ -12,7 +12,7 @@ return {
       -- config = {
       --   cmd = {
       --     "dotnet",
-      --     "/Users/ethanborsky/.local/share/nvim/roslyn/Microsoft.CodeAnalysis.LanguageServer.dll",
+      --     vim.fn.stdpath("data") .. "/roslyn/Microsoft.CodeAnalysis.LanguageServer.dll",
       --     "--logLevel=Information",
       --     "--extensionLogDirectory=" .. vim.fs.dirname(vim.lsp.get_log_path()),
       --     "--stdio",

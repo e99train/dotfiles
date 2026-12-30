@@ -37,7 +37,7 @@
       "url": "https://mcp.context7.com/mcp",
       "enabled": true,
       "headers": {
-        "Authorization": "Bearer ctx7sk-73a4e4de-4cd2-4cc9-a69d-70610973fa72"
+        "Authorization": "Bearer {env:CONTEXT7_API_KEY}"
       }
     }
   }
