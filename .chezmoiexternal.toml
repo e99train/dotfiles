@@ -1,0 +1,11 @@
+{{- if eq .chezmoi.os "darwin" }}
+# OpenMono Nerd (used by Ghostty and Rex). No Homebrew cask exists yet.
+# To update: change both versions in the URL and the checksum, then `chezmoi apply`.
+# Don't set `exact = true` here: it would delete every other font in the folder.
+["Library/Fonts"]
+    type = "archive"
+    url = "https://github.com/anomalyco/openmono/releases/download/v1.002/OpenMonoNerd-1.002.zip"
+    checksum.sha256 = "77ecbe3fa29248543b679f8a9dbb16707074343dfe06fb42bd233fb5d11549ea"
+    stripComponents = 2
+    include = ["*/ttf/*.ttf"]
+{{- end }}
