@@ -19,8 +19,8 @@ after-startup-command = [
   'workspace A',
 ]
 
-# Start AeroSpace at login
-start-at-login = true
+# Start AeroSpace at login (off while Spaceman is the active window manager)
+start-at-login = false
 
 # Normalizations. See: https://nikitabobko.github.io/AeroSpace/guide#normalization
 enable-normalization-flatten-containers = true

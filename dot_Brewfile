@@ -132,6 +132,8 @@ brew "oven-sh/bun/bun", trusted: true
 cask "1password-cli"
 # AeroSpace is an i3-like tiling window manager for macOS
 cask "nikitabobko/tap/aerospace"
+# Tiling window manager (not the unrelated "spaceman" menu bar cask)
+cask "anomaly-spaceman"
 # Terminal interface for Antigravity agents
 cask "antigravity-cli"
 # Terminal-based AI coding assistant
