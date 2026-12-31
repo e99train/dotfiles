@@ -5,10 +5,6 @@ version = 1
 pause_on_builtin_display = true
 mouse_follows_focus = "window"
 
-[[workspaces]]
-workspace = 10
-monitor = "4093D434-789C-4526-8E8F-1CE648D61A63"
-
 # --- Three-monitor layout ---
 # Built-in display: U I O P | Dell (1): 1-5 | Dell (2): A-E
 # Each gets alt+<key> to switch and alt+shift+<key> to move the focused window.
@@ -75,6 +71,10 @@ monitor = "4093D434-789C-4526-8E8F-1CE648D61A63"
 
 [[rules]]
 bundle_id = "com.apple.iphonesimulator"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.systempreferences"
 action = "float"
 
 [shortcuts.bindings]
