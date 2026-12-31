@@ -16,6 +16,9 @@ return {
     end,
     opts = {
       servers = {
+        -- roslyn.nvim manages the C# server; stop mason-lspconfig from also
+        -- auto-enabling nvim-lspconfig's roslyn_ls for the same package
+        roslyn_ls = { enabled = false },
         sqls = {
           mason = false,
           cmd = { vim.fn.stdpath("data") .. "/mason/bin/sqls" },

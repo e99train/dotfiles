@@ -13,6 +13,10 @@ return {
       if not vim.tbl_contains(opts.ensure_installed, "sqls") then
         table.insert(opts.ensure_installed, "sqls")
       end
+      -- C# language server used by roslyn.nvim
+      if not vim.tbl_contains(opts.ensure_installed, "roslyn-language-server") then
+        table.insert(opts.ensure_installed, "roslyn-language-server")
+      end
     end,
   },
 }

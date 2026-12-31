@@ -49,13 +49,8 @@ vim.lsp.config("gh_actions_ls", {
 })
 
 vim.lsp.config("roslyn", {
-  cmd = {
-    "dotnet",
-    vim.fn.stdpath("data") .. "/roslyn/Microsoft.CodeAnalysis.LanguageServer.dll",
-    "--logLevel=Information",
-    "--extensionLogDirectory=" .. vim.fs.dirname(vim.lsp.log.get_filename()),
-    "--stdio",
-  },
+  -- cmd comes from roslyn.nvim, which finds the Mason-installed
+  -- roslyn-language-server (see plugins/mason.lua)
   -- on_attach = function(client)
   --   print("Attached to Roslyn LSP")
   --   client.server_capabilities.diagnosticProvider = { workspaceDiagnostics = true }
