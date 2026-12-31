@@ -86,6 +86,8 @@ brew "ripgrep"
 brew "sevenzip"
 # Microsoft SQL Server command-line interface
 brew "sqlcmd"
+# Tool to enforce Swift style and conventions
+brew "swiftlint"
 # TUI to view and query tabular files (CSV,TSV, Parquet, etc.)
 brew "tabiew"
 # Very fast implementation of tldr in Rust
