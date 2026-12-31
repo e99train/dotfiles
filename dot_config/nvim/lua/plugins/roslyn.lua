@@ -1,7 +1,9 @@
 return {
   {
     "seblyng/roslyn.nvim",
-    ft = "cs",
+    -- Load at startup, not on ft: the plugin enables the LSP as soon as it is
+    -- sourced, so with ft loading the first buffer attaches before opts apply.
+    lazy = false,
     ---@module 'roslyn.config'
     ---@type RoslynNvimConfig
     opts = {
@@ -9,6 +11,16 @@ return {
       -- roslyn.nvim's built-in dynamic registration to avoid duplicate
       -- workspace/didChangeWatchedFiles registrations.
       filewatching = "roslyn",
+      -- When a project is in both a full solution and solution filters (.slnf),
+      -- use the full solution. Otherwise the choice is ambiguous and the server
+      -- starts without a root_dir, which also breaks roslyn-filewatch.nvim.
+      -- `:Roslyn target` still switches manually.
+      choose_target = function(targets)
+        local solutions = vim.tbl_filter(function(target)
+          return not target:match("%.slnf$")
+        end, targets)
+        return #solutions == 1 and solutions[1] or nil
+      end,
       -- config = {
       --   cmd = {
       --     "dotnet",
