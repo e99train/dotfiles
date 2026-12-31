@@ -2,12 +2,14 @@
 # Fuzzy project sessionizer for Rex (like tmux/herdr sessionizer)
 # Picks a git project directory with fzf, then opens or switches to its Rex session.
 
-# If running in a floating layer, close it when done.
+# If running in a floating layer, close it when done. Tiled layers are skipped so
+# running this by hand in a normal pane does not close the tab. Rex sets REX_BLOCK
+# (not REX_SESSION); a block ID passed to -s resolves to its session.
 cleanup() {
-  if [[ -n "${REX_SESSION:-}" && -n "${REX_BLOCK:-}" ]]; then
-    layer_id="$("$REX" api call session.view -s "$REX_SESSION" 2>/dev/null | "$JQ" -r --arg bid "$REX_BLOCK" '.windows[].layers[] | select(any(.blocks[]; .block_id == $bid)) | .layer_id' | head -n1)"
+  if [[ -n "${REX_BLOCK:-}" ]]; then
+    layer_id="$("$REX" api call session.view -s "$REX_BLOCK" 2>/dev/null | "$JQ" -r --arg bid "$REX_BLOCK" '.windows[].layers[] | select(.kind != "tiled") | select(any(.blocks[]; .block_id == $bid)) | .layer_id' | head -n1)"
     if [[ -n "$layer_id" && "$layer_id" != "null" ]]; then
-      "$REX" api call session.close_layer -s "$REX_SESSION" "{\"layer_id\":\"$layer_id\"}" >/dev/null 2>&1
+      "$REX" api call session.close_layer -s "$REX_BLOCK" "{\"layer_id\":\"$layer_id\"}" >/dev/null 2>&1
     fi
   fi
 }
