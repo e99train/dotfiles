@@ -1,98 +1,6 @@
 -- Rex configuration
 -- Loaded by the Rex server from ~/.config/rex/init.lua
 
--- Last session toggle state
--- Tracks the session the user was in before the current one, so ctrl+space+tab
--- can toggle between the two most recently used sessions (like herdr's
--- last-workspace plugin). A background tracker (track-last-session.lua) updates
--- ~/.local/state/rex/last-session.txt whenever the app focuses a different
--- session, so manual session switches are remembered too.
-local last_session_id = nil
-local current_session_id = nil
-local LAST_SESSION_STATE_FILE = os.getenv("HOME") .. "/.local/state/rex/last-session.txt"
-local LAST_SESSION_TRACKER = os.getenv("HOME") .. "/.config/rex/track-last-session.lua"
-local LAST_SESSION_TRACKER_PID = os.getenv("HOME") .. "/.local/state/rex/track-last-session.pid"
--- The rex binary has moved between releases (and the app was renamed from
--- "Rex Beta.app" to "Rex.app"), so use the first candidate that exists.
-local function file_exists(path)
-  local f = io.open(path, "r")
-  if f then f:close() return true end
-  return false
-end
-
-local REX_BIN = (function()
-  local candidates = {
-    os.getenv("HOME") .. "/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex",
-    "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex",
-    "/Applications/Rex Beta.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex",
-  }
-  for _, p in ipairs(candidates) do
-    if file_exists(p) then return p end
-  end
-  return "rex" -- fall back to PATH lookup
-end)()
-
-local function read_last_session_state()
-  local cur, last
-  local f = io.open(LAST_SESSION_STATE_FILE, "r")
-  if f then
-    for line in f:lines() do
-      local k, v = line:match("^(%w+)=(.*)$")
-      if k == "current" then cur = v end
-      if k == "last" then last = v end
-    end
-    f:close()
-  end
-  return cur, last
-end
-
-local function write_last_session_state(cur, last)
-  rex.exec({ "mkdir", "-p", os.getenv("HOME") .. "/.local/state/rex" })
-  local f = io.open(LAST_SESSION_STATE_FILE, "w")
-  if not f then return end
-  if cur and cur ~= "" then f:write("current=" .. cur .. "\n") end
-  if last and last ~= "" then f:write("last=" .. last .. "\n") end
-  f:close()
-end
-
-local function session_exists(id)
-  if type(id) ~= "string" or id == "" then return false end
-  local res = rex.call("session.list")
-  if type(res) == "table" and type(res.sessions) == "table" then
-    for _, s in ipairs(res.sessions) do
-      if type(s) == "table" and s.session_id == id then
-        return true
-      end
-    end
-  end
-  return false
-end
-
--- Start the session tracker if it is not already running.
-local function tracker_running()
-  local f = io.open(LAST_SESSION_TRACKER_PID, "r")
-  if not f then return false end
-  local pid = f:read("*l")
-  f:close()
-  if pid == nil or pid == "" then return false end
-  local r = rex.exec({ "/bin/kill", "-0", pid })
-  return r ~= nil and r.ok
-end
-
-if not tracker_running() then
-  local h = rex.exec.start({ REX_BIN, "do", LAST_SESSION_TRACKER, "--all" }, {
-    detach = true,
-    stdout = false,
-    stderr = false,
-  })
-  if h ~= nil and h.pid ~= nil then
-    local f = io.open(LAST_SESSION_TRACKER_PID, "w")
-    if f then
-      f:write(tostring(h.pid) .. "\n")
-      f:close()
-    end
-  end
-end
 -- Ghostty "Builtin Dark" palette, with this user's overrides
 local GHOSTTY_THEME = {
   foreground = "#bbbbbb",
@@ -128,55 +36,18 @@ local function current_cwd(ctx)
 end
 
 -- Custom actions
+-- Uses Rex's own focus history. Rex has no "session focused" event, and
+-- size_changed doesn't fire when switching between same-sized sessions.
 rex.action {
   name = "last_session_toggle",
   title = "Toggle Last Session",
   description = "Switch back and forth between the current and previous session.",
   run = function(ctx, args)
-    local tracked_current, tracked_last = read_last_session_state()
-    if tracked_current ~= nil and not session_exists(tracked_current) then
-      tracked_current = ctx.session_id
+    local prev, err = rex.call("focus_history.reverse", { not_session_id = ctx.session_id })
+    if prev == nil then error(err or "failed to read focus history", 0) end
+    if prev.reversed and prev.session_id ~= nil then
+      rex.client.queue("session.select", { session_id = prev.session_id })
     end
-    -- Prefer the session the tracker has seen the app focus, since ctx.session_id
-    -- can identify the calling client's own session rather than the one on screen.
-    local cur = tracked_current or ctx.session_id
-
-    -- The tracker records focus changes, but if it has not seen this session yet
-    -- (for example right after a server restart), repair the state from the
-    -- invocation itself.
-    if tracked_current ~= nil and tracked_current ~= cur then
-      tracked_last = tracked_current
-      tracked_current = cur
-      write_last_session_state(tracked_current, tracked_last)
-    elseif tracked_current == nil then
-      tracked_current = cur
-      write_last_session_state(tracked_current, tracked_last)
-    end
-
-    -- Fall back to the in-memory state when the tracker has no previous session.
-    if tracked_last == nil then
-      tracked_last = last_session_id
-    end
-    if current_session_id ~= nil and current_session_id ~= cur and tracked_last == nil then
-      tracked_last = current_session_id
-    end
-
-    local target = tracked_last
-    -- If the remembered session was closed, drop it instead of erroring.
-    if target ~= nil and not session_exists(target) then
-      tracked_last = nil
-      write_last_session_state(tracked_current, nil)
-      target = nil
-    end
-    if target ~= nil and target ~= cur then
-      -- Record the switch optimistically so a later manual switch is measured
-      -- from the session we are about to focus.
-      write_last_session_state(target, cur)
-      rex.client.queue("session.select", { session_id = target })
-    end
-
-    current_session_id = cur
-    last_session_id = target
     return true
   end,
 }
